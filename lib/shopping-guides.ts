@@ -89,9 +89,11 @@ export const newShoppingGuides:Guide[] = [
       },
       {
         "heading": "Speicherkarte oder Netzwerkrekorder?",
+        "inlineLink": {"paragraphIndex": 2, "text": "Übersicht der IMOU-Kameras", "href": "/imou/"},
         "paragraphs": [
           "Eine kompatible Speicherkarte hält Aufnahmen direkt am Gerät vor. Prüfe die unterstützte Kapazität, Aufzeichnungsart und Überschreibfunktion. Ein kompatibler Netzwerkrekorder kann Aufnahmen mehrerer Kameras bündeln, benötigt jedoch zusätzliche Hardware und eine geeignete Verbindung.",
-          "Cloud-Speicherung kann Aufnahmen außerhalb des Geräts vorhalten, verursacht je nach Tarif laufende Kosten. IMOU unterscheidet Cloud-Speicher und zusätzliche Protect-Dienste. Welche Funktionen ohne Buchung verfügbar sind, musst du für das jeweilige Modell und den aktuellen Dienstumfang prüfen."
+          "Cloud-Speicherung kann Aufnahmen außerhalb des Geräts vorhalten, verursacht je nach Tarif laufende Kosten. IMOU unterscheidet Cloud-Speicher und zusätzliche Protect-Dienste. Welche Funktionen ohne Buchung verfügbar sind, musst du für das jeweilige Modell und den aktuellen Dienstumfang prüfen.",
+          "In der Übersicht der IMOU-Kameras findest du Modelle, deren Speicheroptionen du vor dem Kauf einzeln prüfen kannst."
         ]
       },
       {
@@ -150,6 +152,7 @@ export const newShoppingGuides:Guide[] = [
       },
       {
         "heading": "Praktische Kaufentscheidung vor der Bestellung",
+        "inlineLink": {"paragraphIndex": 1, "text": "ausgewählten IMOU-Modellen", "href": "/imou/"},
         "paragraphs": [
           "Beispiel: An einer Garage mit verlegtem Netzwerkkabel kann eine passende PoE-Lösung sinnvoll sein. An einem Standort ohne Stromanschluss kommt eine geeignete Akkuvariante eher infrage, wenn Funkverbindung und Ladebedingungen ausreichen.",
           "Vergleiche bei den ausgewählten IMOU-Modellen die konkrete Ausführung und den Lieferumfang. Ein Set kann Speicherkarte, Solarpanel oder Halterung enthalten, während eine ähnlich bezeichnete Einzelvariante diese Teile nicht mitliefert. Berücksichtige bei der Auswahl zusätzlich die laufenden Speicherkosten."

@@ -12,7 +12,7 @@ export interface Guide {
   comparison?: { caption: string; headers: string[]; rows: string[][] };
   sources?: {name:string;url:string}[];
   links?: {name:string;href:string}[];
-  sections: { heading: string; paragraphs: string[]; tips?: string[] }[];
+  sections: { heading: string; paragraphs: string[]; tips?: string[]; inlineLink?: { paragraphIndex: number; text: string; href: `/${string}` } }[];
 }
 export const guideCategories: GuideCategory[] = ["Mode", "Beauty", "Wohnen", "Technik", "Garten", "Software"];
 // Only populate publication or modification dates when verified against public editorial history.
