@@ -52,7 +52,12 @@ export default async function GuidePage({ params }: { params: Promise<{slug: str
         {guide.sections.map((section,i) => (
           <section id={`abschnitt-${i+1}`} key={i} className="article-section">
             <h2>{section.heading}</h2>
-            {section.paragraphs.map((paragraph,j) => <p key={j}>{paragraph}</p>)}
+            {section.paragraphs.map((paragraph,j) => {
+              const link = section.inlineLink;
+              const start = link?.paragraphIndex === j ? paragraph.indexOf(link.text) : -1;
+              if (!link || start < 0) return <p key={j}>{paragraph}</p>;
+              return <p key={j}>{paragraph.slice(0,start)}<Link className="text-link" href={link.href}>{link.text}</Link>{paragraph.slice(start+link.text.length)}</p>;
+            })}
             {section.tips && <div className="article-tips"><h3>Deine Checkliste</h3><ul>{section.tips.map(tip => <li key={tip}>{tip}</li>)}</ul></div>}
           </section>
         ))}
