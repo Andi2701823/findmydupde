@@ -106,11 +106,8 @@ jobs:
           MYSQL_SERVICE_CONTAINER: ${{ job.services.mysql.id }}
         run: |
           docker cp "$MYSQL_SERVICE_CONTAINER:/var/lib/mysql/ca.pem" "$RUNNER_TEMP/mysql-ci-ca.pem"
-          {
-            echo 'MYSQL_SSL_CA<<MYSQL_CA_END'
-            cat "$RUNNER_TEMP/mysql-ci-ca.pem"
-            echo 'MYSQL_CA_END'
-          } >> "$GITHUB_ENV"
+          printf 'MYSQL_SSL_CA<<MYSQL_CA_END\n%s\nMYSQL_CA_END\n' \
+            "$(cat "$RUNNER_TEMP/mysql-ci-ca.pem")" >> "$GITHUB_ENV"
       - name: Test migrations and imports only against isolated CI MySQL
         run: npm run test:db
       - name: Verify server build and MySQL API
