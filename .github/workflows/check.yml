@@ -79,7 +79,7 @@ jobs:
       MYSQL_MIGRATION_PASSWORD: ci_ephemeral_root_password
       MYSQL_IMPORT_USER: findmydup_test_import
       MYSQL_IMPORT_PASSWORD: ci_ephemeral_import_password
-      MYSQL_TLS_MODE: disabled
+      MYSQL_TLS_MODE: required
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -101,6 +101,13 @@ jobs:
           DB_MIGRATIONS_ENABLED: "false"
           AWIN_IMPORT_ENABLED: "false"
           CATALOG_SEARCH_ENABLED: "false"
+      - name: Trust the isolated CI MySQL service certificate
+        env:
+          MYSQL_SERVICE_CONTAINER: ${{ job.services.mysql.id }}
+        run: |
+          docker cp "$MYSQL_SERVICE_CONTAINER:/var/lib/mysql/ca.pem" "$RUNNER_TEMP/mysql-ci-ca.pem"
+          printf 'MYSQL_SSL_CA<<MYSQL_CA_END\n%s\nMYSQL_CA_END\n' \
+            "$(cat "$RUNNER_TEMP/mysql-ci-ca.pem")" >> "$GITHUB_ENV"
       - name: Test migrations and imports only against isolated CI MySQL
         run: npm run test:db
       - name: Verify server build and MySQL API
